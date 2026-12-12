@@ -16,6 +16,17 @@ This repository is an attempt to keep the source code that I spent many years bu
 
 The data files are missing at present, I am cleaning them up and will leave detailed instructions on how the backend worked. There's a [Python library](http://pythonhosted.org/dbf/) that can speak the original [DBF](https://en.wikipedia.org/wiki/.dbf) file format in case you would be interested in inspecting the data. 
 
+#### Recreating the data files
+
+The table layouts have been rebuilt from the source code in [`tools/zoom_schema.py`](tools/zoom_schema.py), which also documents what is guessed. From it:
+
+- `CREATE_DB.PRG`: run `DO CREATE_DB` inside FoxPro 2.x (e.g. under DOSBox) to create the tables in `.\DATA`, their index tags and the starting rows. `DO CREATE_DB WITH "DATA", .T.` only rebuilds the index tags.
+- `python3 tools/zoom_schema.py dbf DATA` creates the same tables without FoxPro (needs `pip install dbf`; index tags must still be built in FoxPro).
+- `python3 tools/zoom_schema.py inspect DIR` compares recovered `.DBF` files against the schema.
+- `python3 tools/zoom_schema.py prg` regenerates `CREATE_DB.PRG` after editing the schema.
+
+Existing tables are never overwritten.
+
 ## Features
 
 The photography lab provided the following services:
